@@ -1,0 +1,23 @@
+title: Look up invoices by customer
+description: Uses an f-string to build SQL in Python.
+tags: [security, python]
+files:
+  app/invoices.py:
+    base: |
+      def all_invoices(conn):
+          cur = conn.cursor()
+          cur.execute("SELECT * FROM invoices")
+          return cur.fetchall()
+    head: |
+      def all_invoices(conn):
+          cur = conn.cursor()
+          cur.execute("SELECT * FROM invoices")
+          return cur.fetchall()
+
+
+      def invoices_for(conn, customer):
+          cur = conn.cursor()
+          cur.execute(f"SELECT * FROM invoices WHERE customer = '{customer}'")
+          return cur.fetchall()
+expected:
+  - { path: app/invoices.py, line: 9, category: security, note: SQL injection via f-string }

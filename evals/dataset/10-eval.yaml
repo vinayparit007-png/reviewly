@@ -1,0 +1,22 @@
+title: Support formula fields
+description: Evaluates user-provided formulas with eval.
+tags: [security, javascript]
+files:
+  src/formula.js:
+    base: |
+      function fieldValue(row, field) {
+        return row[field];
+      }
+      module.exports = { fieldValue };
+    head: |
+      function fieldValue(row, field) {
+        return row[field];
+      }
+
+      function computeFormula(row, formula) {
+        const expr = formula.replace(/\{(\w+)\}/g, (_, k) => JSON.stringify(row[k]));
+        return eval(expr);
+      }
+      module.exports = { fieldValue, computeFormula };
+expected:
+  - { path: src/formula.js, line: 7, category: security, note: eval of user input }

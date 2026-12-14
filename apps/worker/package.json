@@ -1,0 +1,25 @@
+{
+  "name": "@reviewly/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "start": "tsx src/main.ts"
+  },
+  "dependencies": {
+    "bullmq": "^6.7.14",
+    "fastify": "^5.12.9",
+    "ioredis": "^6.1.1",
+    "@reviewly/shared": "workspace:*",
+    "@reviewly/queue": "workspace:*",
+    "@reviewly/config": "workspace:*",
+    "@reviewly/db": "workspace:*",
+    "@reviewly/github": "workspace:*",
+    "@reviewly/diff": "workspace:*",
+    "@reviewly/indexer": "workspace:*",
+    "@reviewly/context": "workspace:*",
+    "@reviewly/learnings": "workspace:*",
+    "@reviewly/review": "workspace:*"
+  }
+}

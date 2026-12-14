@@ -1,0 +1,26 @@
+{
+  "name": "@reviewly/review",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@reviewly/config": "workspace:*",
+    "@reviewly/context": "workspace:*",
+    "@reviewly/db": "workspace:*",
+    "@reviewly/diff": "workspace:*",
+    "@reviewly/github": "workspace:*",
+    "@reviewly/indexer": "workspace:*",
+    "@reviewly/learnings": "workspace:*",
+    "@reviewly/queue": "workspace:*",
+    "@reviewly/shared": "workspace:*",
+    "@vscode/ripgrep": "^1.18.0",
+    "openai": "^7.74.0",
+    "picomatch": "^4.0.7",
+    "zod": "^4.6.7"
+  }
+}

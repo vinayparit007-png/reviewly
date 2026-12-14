@@ -1,0 +1,32 @@
+title: Simplify display name lookup
+description: Removes a null check before dereferencing a possibly-missing user.
+tags: [bug, deletion-only, typescript]
+files:
+  src/users.ts:
+    base: |
+      export interface User { id: string; name: string }
+      const users = new Map<string, User>();
+
+      export function findUser(id: string): User | undefined {
+        return users.get(id);
+      }
+
+      export function displayName(id: string): string {
+        const user = findUser(id);
+        if (!user) return "unknown";
+        return user.name.trim();
+      }
+    head: |
+      export interface User { id: string; name: string }
+      const users = new Map<string, User>();
+
+      export function findUser(id: string): User | undefined {
+        return users.get(id);
+      }
+
+      export function displayName(id: string): string {
+        const user = findUser(id);
+        return user.name.trim();
+      }
+expected:
+  - { path: src/users.ts, line: 10, category: bug, note: user can be undefined after the guard was removed }

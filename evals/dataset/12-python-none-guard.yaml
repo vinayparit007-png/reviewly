@@ -1,0 +1,25 @@
+title: Streamline profile rendering
+description: Removes the None check before accessing attributes.
+tags: [bug, deletion-only, python]
+files:
+  app/profile.py:
+    base: |
+      def find_profile(store, user_id):
+          return store.get(user_id)
+
+
+      def render(store, user_id):
+          profile = find_profile(store, user_id)
+          if profile is None:
+              return "<empty>"
+          return profile.display_name.upper()
+    head: |
+      def find_profile(store, user_id):
+          return store.get(user_id)
+
+
+      def render(store, user_id):
+          profile = find_profile(store, user_id)
+          return profile.display_name.upper()
+expected:
+  - { path: app/profile.py, line: 7, category: bug, note: profile can be None }

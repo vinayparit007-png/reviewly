@@ -1,0 +1,4 @@
+# Bug-oriented rule sets only (pyflakes, bugbear, bandit-style security); no formatting.
+[lint]
+select = ["F", "B", "S", "E9", "PLE"]
+ignore = ["S101"]

@@ -1,0 +1,18 @@
+title: Document setup steps
+description: Documentation-only change.
+tags: [clean, docs]
+files:
+  README.md:
+    base: |
+      # Project
+    head: |
+      # Project
+
+      ## Setup
+
+      1. Install Node 20.
+      2. Run `pnpm install`.
+  src/index.ts:
+    same: |
+      export const version = "1.0.0";
+expected: []

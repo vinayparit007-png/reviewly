@@ -1,0 +1,30 @@
+# Local rules baked into the image: no network means no registry rules ("--config auto"
+# would try to download). Keep this list short and high-precision.
+rules:
+  - id: js-sql-concat
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: SQL query built with string concatenation or interpolation (possible SQL injection)
+    pattern-either:
+      - pattern: $DB.query("..." + $X + ...)
+      - pattern: $DB.query(`...${$X}...`)
+  - id: js-child-process-shell
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: Command executed through a shell with interpolated input (possible command injection)
+    pattern-either:
+      - pattern: exec(`...${$X}...`, ...)
+      - pattern: execSync(`...${$X}...`, ...)
+  - id: py-subprocess-shell-true
+    languages: [python]
+    severity: ERROR
+    message: subprocess with shell=True (possible command injection)
+    pattern: subprocess.$F(..., shell=True, ...)
+  - id: py-sql-format
+    languages: [python]
+    severity: ERROR
+    message: SQL built with string formatting (possible SQL injection)
+    pattern-either:
+      - pattern: $C.execute(f"...")
+      - pattern: $C.execute("..." % ...)
+      - pattern: $C.execute("...".format(...))

@@ -1,0 +1,22 @@
+title: Make config loading resilient
+description: Catches and ignores every error while loading config.
+tags: [maintainability, typescript]
+files:
+  src/config.ts:
+    base: |
+      import { readFileSync } from "node:fs";
+
+      export function loadConfig(path: string): Record<string, unknown> {
+        return JSON.parse(readFileSync(path, "utf8"));
+      }
+    head: |
+      import { readFileSync } from "node:fs";
+
+      export function loadConfig(path: string): Record<string, unknown> {
+        try {
+          return JSON.parse(readFileSync(path, "utf8"));
+        } catch {}
+        return {};
+      }
+expected:
+  - { path: src/config.ts, line: 6, category: maintainability, note: error silently swallowed }

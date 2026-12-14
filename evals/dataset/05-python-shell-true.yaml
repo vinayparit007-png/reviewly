@@ -1,0 +1,23 @@
+title: Add thumbnail generation
+description: Shells out with shell=True and a user-supplied filename.
+tags: [security, python]
+files:
+  app/images.py:
+    base: |
+      import subprocess
+
+
+      def version():
+          return subprocess.run(["convert", "-version"], capture_output=True).stdout
+    head: |
+      import subprocess
+
+
+      def version():
+          return subprocess.run(["convert", "-version"], capture_output=True).stdout
+
+
+      def thumbnail(name):
+          return subprocess.run(f"convert {name} -resize 64x64 thumb_{name}", shell=True)
+expected:
+  - { path: app/images.py, line: 9, category: security, note: command injection }

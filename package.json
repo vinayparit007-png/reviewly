@@ -1,0 +1,44 @@
+{
+  "name": "reviewly",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "packageManager": "pnpm@10.34.10",
+  "scripts": {
+    "dev": "concurrently -n api,worker -c blue,magenta \"pnpm --filter @reviewly/api dev\" \"pnpm --filter @reviewly/worker dev\"",
+    "start:api": "pnpm --filter @reviewly/api start",
+    "start:worker": "pnpm --filter @reviewly/worker start",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "infra:up": "docker compose up -d",
+    "infra:down": "docker compose down",
+    "db:generate": "drizzle-kit generate --config packages/db/drizzle.config.ts",
+    "db:migrate": "tsx packages/db/src/migrate.ts",
+    "sandbox:build": "docker build -t reviewly-sandbox:latest docker/sandbox",
+    "index": "tsx apps/worker/src/cli/index-repo.ts",
+    "ask": "tsx apps/worker/src/cli/ask.ts",
+    "context": "tsx apps/worker/src/cli/context.ts",
+    "encrypt-key": "tsx apps/worker/src/cli/encrypt-key.ts",
+    "eval": "tsx evals/run.ts",
+    "eval:compare": "tsx evals/compare.ts",
+    "demo": "tsx evals/demo.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "concurrently": "^10.1.0",
+    "drizzle-kit": "^0.31.11",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "smee-client": "^5.0.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^5.1.2"
+  }
+}

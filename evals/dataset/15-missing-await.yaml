@@ -1,0 +1,28 @@
+title: Save before notifying
+description: Calls an async save without await, so the notification can go out before the save (or after it fails). (Hard for rules.)
+tags: [bug, async, hard, typescript]
+files:
+  src/store.ts:
+    same: |
+      export async function saveOrder(id: string): Promise<void> {
+        await new Promise((r) => setTimeout(r, 10));
+        if (!id) throw new Error("no id");
+      }
+  src/notify.ts:
+    base: |
+      export function notify(id: string) {
+        return `order ${id} confirmed`;
+      }
+    head: |
+      import { saveOrder } from "./store";
+
+      export function notify(id: string) {
+        return `order ${id} confirmed`;
+      }
+
+      export async function confirm(id: string) {
+        saveOrder(id);
+        return notify(id);
+      }
+expected:
+  - { path: src/notify.ts, line: 8, category: bug, note: missing await on saveOrder }

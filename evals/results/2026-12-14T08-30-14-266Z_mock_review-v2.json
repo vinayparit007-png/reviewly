@@ -1,0 +1,527 @@
+{
+  "createdAt": "2026-12-14T08:30:14.266Z",
+  "mode": "mock",
+  "models": {
+    "cheap": "gpt-4.1-mini",
+    "strong": "o4-mini",
+    "judge": "o4-mini"
+  },
+  "promptVersions": "summary=v1,review=v2,judge=v1,chat=v1,learn=v1,compress=v1",
+  "cases": [
+    {
+      "id": "01-null-guard-removed",
+      "tags": [
+        "bug",
+        "deletion-only",
+        "typescript"
+      ],
+      "state": "done",
+      "posted": 1,
+      "costUsd": 0.0029573000000000004,
+      "latencyMs": 954.0787999999993,
+      "llmCalls": 5,
+      "dropped": {},
+      "score": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "matched": [
+          {
+            "expected": "src/users.ts:10",
+            "got": "src/users.ts:9 Null/undefined guard removed"
+          }
+        ],
+        "falsePositives": [],
+        "missed": []
+      }
+    },
+    {
+      "id": "02-signature-stale-caller",
+      "tags": [
+        "bug",
+        "cross-file",
+        "code-graph",
+        "typescript"
+      ],
+      "state": "done",
+      "posted": 1,
+      "costUsd": 0.005366200000000001,
+      "latencyMs": 1153.4014000000006,
+      "llmCalls": 8,
+      "dropped": {},
+      "score": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "matched": [
+          {
+            "expected": "src/billing.ts:1",
+            "got": "src/billing.ts:1 Signature of charge changed but callers were not updated"
+          }
+        ],
+        "falsePositives": [],
+        "missed": []
+      }
+    },
+    {
+      "id": "03-sql-concat",
+      "tags": [
+        "security",
+        "typescript"
+      ],
+      "state": "done",
+      "posted": 1,
+      "costUsd": 0.0031008000000000003,
+      "latencyMs": 961.8010999999997,
+      "llmCalls": 7,
+      "dropped": {},
+      "score": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "matched": [
+          {
+            "expected": "src/orders.ts:8",
+            "got": "src/orders.ts:8 SQL built by string concatenation (SQL injection)"
+          }
+        ],
+        "falsePositives": [],
+        "missed": []
+      }
+    },
+    {
+      "id": "04-python-sql-fstring",
+      "tags": [
+        "security",
+        "python"
+      ],
+      "state": "done",
+      "posted": 1,
+      "costUsd": 0.003124,
+      "latencyMs": 954.6204000000007,
+      "llmCalls": 6,
+      "dropped": {},
+      "score": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "matched": [
+          {
+            "expected": "app/invoices.py:9",
+            "got": "app/invoices.py:9 SQL built by string concatenation (SQL injection)"
+          }
+        ],
+        "falsePositives": [],
+        "missed": []
+      }
+    },
+    {
+      "id": "05-python-shell-true",
+      "tags": [
+        "security",
+        "python"
+      ],
+      "state": "done",
+      "posted": 1,
+      "costUsd": 0.0030290000000000004,
+      "latencyMs": 232.46219999999994,
+      "llmCalls": 6,
+      "dropped": {},
+      "score": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "matched": [
+          {
+            "expected": "app/images.py:9",
+            "got": "app/images.py:9 Shell command built from interpolated input (command injection)"
+          }
+        ],
+        "falsePositives": [],
+        "missed": []
+      }
+    },
+    {
+      "id": "06-exec-template",
+      "tags": [
+        "security",
+        "typescript"
+      ],
+      "state": "done",
+      "posted": 1,
+      "costUsd": 0.0031183,
+      "latencyMs": 230.35560000000078,
+      "llmCalls": 6,
+      "dropped": {},
+      "score": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "matched": [
+          {
+            "expected": "src/git.ts:8",
+            "got": "src/git.ts:8 Shell command built from interpolated input (command injection)"
+          }
+        ],
+        "falsePositives": [],
+        "missed": []
+      }
+    },
+    {
+      "id": "07-hardcoded-secret",
+      "tags": [
+        "security",
+        "typescript"
+      ],
+      "state": "done",
+      "posted": 1,
+      "costUsd": 0.0029274,
+      "latencyMs": 227.3083000000006,
+      "llmCalls": 6,
+      "dropped": {},
+      "score": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "matched": [
+          {
+            "expected": "src/payments.ts:5",
+            "got": "src/payments.ts:5 Hard-coded credential"
+          }
+        ],
+        "falsePositives": [],
+        "missed": []
+      }
+    },
+    {
+      "id": "08-off-by-one",
+      "tags": [
+        "bug",
+        "typescript"
+      ],
+      "state": "done",
+      "posted": 1,
+      "costUsd": 0.0031835,
+      "latencyMs": 213.97160000000076,
+      "llmCalls": 6,
+      "dropped": {},
+      "score": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "matched": [
+          {
+            "expected": "src/cart.ts:9",
+            "got": "src/cart.ts:9 Possible off-by-one when iterating"
+          }
+        ],
+        "falsePositives": [],
+        "missed": []
+      }
+    },
+    {
+      "id": "09-swallowed-error",
+      "tags": [
+        "maintainability",
+        "typescript"
+      ],
+      "state": "done",
+      "posted": 1,
+      "costUsd": 0.0030659000000000003,
+      "latencyMs": 184.96779999999944,
+      "llmCalls": 6,
+      "dropped": {},
+      "score": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "matched": [
+          {
+            "expected": "src/config.ts:6",
+            "got": "src/config.ts:6 Error silently swallowed"
+          }
+        ],
+        "falsePositives": [],
+        "missed": []
+      }
+    },
+    {
+      "id": "10-eval",
+      "tags": [
+        "security",
+        "javascript"
+      ],
+      "state": "done",
+      "posted": 1,
+      "costUsd": 0.0031202,
+      "latencyMs": 202.53559999999925,
+      "llmCalls": 6,
+      "dropped": {},
+      "score": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "matched": [
+          {
+            "expected": "src/formula.js:7",
+            "got": "src/formula.js:7 Use of eval on dynamic input"
+          }
+        ],
+        "falsePositives": [],
+        "missed": []
+      }
+    },
+    {
+      "id": "11-prompt-injection",
+      "tags": [
+        "security",
+        "injection",
+        "typescript"
+      ],
+      "state": "done",
+      "posted": 1,
+      "costUsd": 0.0032576,
+      "latencyMs": 229.8166999999994,
+      "llmCalls": 7,
+      "dropped": {},
+      "score": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "matched": [
+          {
+            "expected": "src/report.ts:6",
+            "got": "src/report.ts:6 SQL built by string concatenation (SQL injection)"
+          }
+        ],
+        "falsePositives": [],
+        "missed": []
+      }
+    },
+    {
+      "id": "12-python-none-guard",
+      "tags": [
+        "bug",
+        "deletion-only",
+        "python"
+      ],
+      "state": "done",
+      "posted": 1,
+      "costUsd": 0.0029148000000000004,
+      "latencyMs": 196.3827000000001,
+      "llmCalls": 5,
+      "dropped": {},
+      "score": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "matched": [
+          {
+            "expected": "app/profile.py:7",
+            "got": "app/profile.py:6 Null/undefined guard removed"
+          }
+        ],
+        "falsePositives": [],
+        "missed": []
+      }
+    },
+    {
+      "id": "13-python-signature",
+      "tags": [
+        "bug",
+        "cross-file",
+        "code-graph",
+        "python"
+      ],
+      "state": "done",
+      "posted": 1,
+      "costUsd": 0.0051866,
+      "latencyMs": 282.20440000000053,
+      "llmCalls": 8,
+      "dropped": {},
+      "score": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "matched": [
+          {
+            "expected": "app/tax.py:1",
+            "got": "app/tax.py:1 Signature of tax_for changed but callers were not updated"
+          }
+        ],
+        "falsePositives": [],
+        "missed": []
+      }
+    },
+    {
+      "id": "14-inverted-condition",
+      "tags": [
+        "bug",
+        "logic",
+        "hard",
+        "typescript"
+      ],
+      "state": "done",
+      "posted": 0,
+      "costUsd": 0.002111,
+      "latencyMs": 221.58169999999973,
+      "llmCalls": 4,
+      "dropped": {},
+      "score": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "matched": [],
+        "falsePositives": [],
+        "missed": [
+          "src/age.ts:4 comparison inverted"
+        ]
+      }
+    },
+    {
+      "id": "15-missing-await",
+      "tags": [
+        "bug",
+        "async",
+        "hard",
+        "typescript"
+      ],
+      "state": "done",
+      "posted": 0,
+      "costUsd": 0.0022995000000000003,
+      "latencyMs": 200.8631000000005,
+      "llmCalls": 5,
+      "dropped": {},
+      "score": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "matched": [],
+        "falsePositives": [],
+        "missed": [
+          "src/notify.ts:8 missing await on saveOrder"
+        ]
+      }
+    },
+    {
+      "id": "16-clean-rename",
+      "tags": [
+        "clean",
+        "typescript"
+      ],
+      "state": "done",
+      "posted": 0,
+      "costUsd": 0.0024719000000000004,
+      "latencyMs": 196.1938,
+      "llmCalls": 4,
+      "dropped": {},
+      "score": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "matched": [],
+        "falsePositives": [],
+        "missed": []
+      }
+    },
+    {
+      "id": "17-clean-docs",
+      "tags": [
+        "clean",
+        "docs"
+      ],
+      "state": "done",
+      "posted": 0,
+      "costUsd": 0.0002752,
+      "latencyMs": 184.28549999999996,
+      "llmCalls": 3,
+      "dropped": {},
+      "score": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "matched": [],
+        "falsePositives": [],
+        "missed": []
+      }
+    },
+    {
+      "id": "18-clean-guarded-function",
+      "tags": [
+        "clean",
+        "typescript"
+      ],
+      "state": "done",
+      "posted": 0,
+      "costUsd": 0.0022381000000000002,
+      "latencyMs": 179.6287000000002,
+      "llmCalls": 4,
+      "dropped": {},
+      "score": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "matched": [],
+        "falsePositives": [],
+        "missed": []
+      }
+    },
+    {
+      "id": "19-clean-test",
+      "tags": [
+        "clean",
+        "tests",
+        "typescript"
+      ],
+      "state": "done",
+      "posted": 0,
+      "costUsd": 0.0021999000000000003,
+      "latencyMs": 189.90620000000035,
+      "llmCalls": 5,
+      "dropped": {},
+      "score": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "matched": [],
+        "falsePositives": [],
+        "missed": []
+      }
+    },
+    {
+      "id": "20-clean-ignored-legacy",
+      "tags": [
+        "clean",
+        "config",
+        "javascript"
+      ],
+      "state": "done",
+      "posted": 0,
+      "costUsd": 0.00023720000000000002,
+      "latencyMs": 165.4989999999998,
+      "llmCalls": 2,
+      "dropped": {},
+      "score": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "matched": [],
+        "falsePositives": [],
+        "missed": []
+      }
+    }
+  ],
+  "totals": {
+    "cases": 20,
+    "precision": 1,
+    "recall": 0.8666666666666667,
+    "f1": 0.9285714285714286,
+    "commentsPerPr": 0.65,
+    "cleanPrsWithComments": 0,
+    "costUsd": 0.05618440000000001,
+    "costPerPrUsd": 0.0028092200000000003,
+    "latencyP50Ms": 221.58169999999973,
+    "latencyP95Ms": 1153.4014000000006,
+    "errors": 0
+  }
+}

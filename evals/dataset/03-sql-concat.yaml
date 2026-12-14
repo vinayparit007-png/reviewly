@@ -1,0 +1,26 @@
+title: Filter orders by status
+description: Builds a SQL query by concatenating a request parameter.
+tags: [security, typescript]
+files:
+  src/db.ts:
+    same: |
+      export const db = { query: (sql: string, params: unknown[] = []) => [sql, params] };
+  src/orders.ts:
+    base: |
+      import { db } from "./db";
+
+      export function listOrders() {
+        return db.query("SELECT * FROM orders");
+      }
+    head: |
+      import { db } from "./db";
+
+      export function listOrders() {
+        return db.query("SELECT * FROM orders");
+      }
+
+      export function ordersByStatus(status: string) {
+        return db.query("SELECT * FROM orders WHERE status = '" + status + "'");
+      }
+expected:
+  - { path: src/orders.ts, line: 8, category: security, note: SQL injection }

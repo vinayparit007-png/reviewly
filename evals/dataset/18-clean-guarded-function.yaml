@@ -1,0 +1,15 @@
+title: Add safe percentage helper
+description: New, correct function with input validation.
+tags: [clean, typescript]
+files:
+  src/percent.ts:
+    base: |
+      export const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
+    head: |
+      export const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
+
+      export function percent(part: number, whole: number): number {
+        if (!Number.isFinite(part) || !Number.isFinite(whole) || whole === 0) return 0;
+        return clamp((part / whole) * 100, 0, 100);
+      }
+expected: []

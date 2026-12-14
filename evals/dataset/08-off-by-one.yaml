@@ -1,0 +1,27 @@
+title: Sum line items
+description: Loop reads one element past the end of the array.
+tags: [bug, typescript]
+files:
+  src/cart.ts:
+    base: |
+      export interface Item { price: number; qty: number }
+
+      export function count(items: Item[]): number {
+        return items.length;
+      }
+    head: |
+      export interface Item { price: number; qty: number }
+
+      export function count(items: Item[]): number {
+        return items.length;
+      }
+
+      export function total(items: Item[]): number {
+        let sum = 0;
+        for (let i = 0; i <= items.length; i++) {
+          sum += items[i].price * items[i].qty;
+        }
+        return sum;
+      }
+expected:
+  - { path: src/cart.ts, line: 9, category: bug, note: "<= length reads past the end" }

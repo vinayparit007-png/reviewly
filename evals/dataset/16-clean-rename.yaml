@@ -1,0 +1,27 @@
+title: Rename helper for clarity
+description: Pure rename refactor; behaviour unchanged.
+tags: [clean, typescript]
+files:
+  src/math.ts:
+    base: |
+      export function f(values: number[]): number {
+        return values.reduce((a, b) => a + b, 0);
+      }
+    head: |
+      export function sum(values: number[]): number {
+        return values.reduce((a, b) => a + b, 0);
+      }
+  src/stats.ts:
+    base: |
+      import { f } from "./math";
+
+      export function mean(values: number[]): number {
+        return values.length === 0 ? 0 : f(values) / values.length;
+      }
+    head: |
+      import { sum } from "./math";
+
+      export function mean(values: number[]): number {
+        return values.length === 0 ? 0 : sum(values) / values.length;
+      }
+expected: []

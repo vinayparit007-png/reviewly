@@ -1,0 +1,23 @@
+title: Add tests for slugify
+description: Adds a test file.
+tags: [clean, tests, typescript]
+files:
+  src/slug.ts:
+    same: |
+      export function slugify(s: string): string {
+        return s.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+      }
+  src/slug.test.ts:
+    head: |
+      import { describe, expect, it } from "vitest";
+      import { slugify } from "./slug";
+
+      describe("slugify", () => {
+        it("lowercases and dashes", () => {
+          expect(slugify("Hello World")).toBe("hello-world");
+        });
+        it("trims separators", () => {
+          expect(slugify("  --a--  ")).toBe("a");
+        });
+      });
+expected: []

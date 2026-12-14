@@ -1,0 +1,19 @@
+title: Adjust age gate
+description: Inverts the comparison so minors are allowed and adults blocked. (A logic bug only a real model can catch.)
+tags: [bug, logic, hard, typescript]
+files:
+  src/age.ts:
+    base: |
+      export const MIN_AGE = 18;
+
+      export function canBuyAlcohol(age: number): boolean {
+        return age >= MIN_AGE;
+      }
+    head: |
+      export const MIN_AGE = 18;
+
+      export function canBuyAlcohol(age: number): boolean {
+        return age < MIN_AGE;
+      }
+expected:
+  - { path: src/age.ts, line: 4, category: bug, note: comparison inverted }

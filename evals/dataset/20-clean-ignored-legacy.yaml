@@ -1,0 +1,21 @@
+title: Legacy compatibility shim
+description: Loose equality inside legacy/, which .reviewly.yaml ignores. Tests that repo config is respected.
+tags: [clean, config, javascript]
+files:
+  .reviewly.yaml:
+    same: |
+      ignore_paths:
+        - "legacy/**"
+  legacy/compare.js:
+    base: |
+      function same(a, b) {
+        return a === b;
+      }
+      module.exports = { same };
+    head: |
+      function same(a, b) {
+        if (a == b) return true;
+        return false;
+      }
+      module.exports = { same };
+expected: []

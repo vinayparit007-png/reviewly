@@ -1,0 +1,12 @@
+{
+  "name": "reviewly-sandbox",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "eslint": "^9.17.0",
+    "@eslint/js": "^9.17.0",
+    "typescript-eslint": "^8.18.0",
+    "typescript": "~5.7.0",
+    "globals": "^15.14.0"
+  }
+}

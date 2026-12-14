@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": { "noEmit": true },
+  "include": ["apps/*/src/**/*.ts", "packages/*/src/**/*.ts", "evals/**/*.ts", "vitest.config.ts"],
+  "exclude": ["**/node_modules", "evals/dataset/**", "evals/results/**", "**/fixtures/repos/**"]
+}

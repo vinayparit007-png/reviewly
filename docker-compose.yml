@@ -1,0 +1,24 @@
+# Local infrastructure only. The api and worker run on the host with `pnpm dev`
+# so you get fast reloads; only stateful services live in containers.
+services:
+  postgres:
+    image: pgvector/pgvector:pg16   # Postgres 16 with the pgvector extension preinstalled
+    environment:
+      POSTGRES_USER: reviewly
+      POSTGRES_PASSWORD: reviewly
+      POSTGRES_DB: reviewly
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U reviewly"]
+      interval: 5s
+      retries: 10
+  redis:
+    image: redis:7-alpine
+    # appendonly so queued jobs survive a container restart
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    ports: ["6379:6379"]
+    volumes: [redisdata:/data]
+volumes:
+  pgdata:
+  redisdata:

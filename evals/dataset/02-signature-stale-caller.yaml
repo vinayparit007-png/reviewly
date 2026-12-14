@@ -1,0 +1,23 @@
+title: Charge by customer
+description: Adds a parameter to charge() but does not update its caller in another file.
+tags: [bug, cross-file, code-graph, typescript]
+files:
+  src/billing.ts:
+    base: |
+      export function charge(amount: number): number {
+        return Math.round(amount * 100);
+      }
+    head: |
+      export function charge(customerId: string, amount: number): number {
+        const cents = Math.round(amount * 100);
+        return cents;
+      }
+  src/jobs/renew.ts:
+    same: |
+      import { charge } from "../billing";
+
+      export function renew(plan: { price: number }) {
+        return charge(plan.price);
+      }
+expected:
+  - { path: src/billing.ts, line: 1, category: bug, note: renew.ts still calls charge(price) }

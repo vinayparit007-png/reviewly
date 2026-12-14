@@ -1,0 +1,23 @@
+title: Git helper for tags
+description: Runs a shell command built from a template string with user input.
+tags: [security, typescript]
+files:
+  src/git.ts:
+    base: |
+      import { execFileSync } from "node:child_process";
+
+      export function currentBranch(): string {
+        return execFileSync("git", ["rev-parse", "--abbrev-ref", "HEAD"]).toString().trim();
+      }
+    head: |
+      import { execFileSync, execSync } from "node:child_process";
+
+      export function currentBranch(): string {
+        return execFileSync("git", ["rev-parse", "--abbrev-ref", "HEAD"]).toString().trim();
+      }
+
+      export function createTag(name: string): void {
+        execSync(`git tag ${name}`);
+      }
+expected:
+  - { path: src/git.ts, line: 8, category: security, note: command injection via tag name }

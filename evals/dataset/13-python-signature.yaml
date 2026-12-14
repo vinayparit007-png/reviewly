@@ -1,0 +1,21 @@
+title: Taxes need a region
+description: Adds a required parameter; the caller in another module is not updated.
+tags: [bug, cross-file, code-graph, python]
+files:
+  app/tax.py:
+    base: |
+      def tax_for(amount):
+          return round(amount * 0.2, 2)
+    head: |
+      def tax_for(amount, region):
+          rate = 0.2 if region == "EU" else 0.1
+          return round(amount * rate, 2)
+  app/checkout.py:
+    same: |
+      from app.tax import tax_for
+
+
+      def checkout_total(amount):
+          return amount + tax_for(amount)
+expected:
+  - { path: app/tax.py, line: 1, category: bug, note: checkout.py still calls tax_for(amount) }
